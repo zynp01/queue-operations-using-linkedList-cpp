@@ -1,0 +1,108 @@
+#include <iostream>
+using namespace std;
+
+struct Node{
+    int data;
+    Node* next;
+};
+
+class Queue{
+private:
+    Node* front;
+    Node* rear;
+
+public:
+    Queue(){
+        front=NULL;
+        rear=NULL;
+    }
+
+    bool isEmpty(){
+        return front==NULL;
+    }
+
+    void enqueue(int value){
+        Node* newNode=new Node;
+        newNode->data=value;
+        newNode->next=NULL;
+
+        if(isEmpty()){
+            front=rear=newNode;
+        } else{
+            rear->next=newNode;
+            rear=newNode;
+        }
+
+        cout<<value<<" added"<<endl;
+    }
+
+    void dequeue(){
+        if(isEmpty()){
+            cout<<"queue is empty"<<endl;
+            return;
+        }
+
+        Node* temp=front;
+        cout<<temp->data<<" deleted"<< endl;
+
+        front=front->next;
+        delete temp;
+
+        if(front ==NULL){
+            rear=NULL;
+        }
+    }
+
+    void display(){
+        if(isEmpty()){
+            cout<<"queue is empty"<<endl;
+            return;
+        }
+
+        Node* temp=front;
+        cout<<"queue: ";
+
+        while(temp!=NULL){
+            cout<<temp->data<<" ";
+            temp=temp->next;
+        }
+
+        cout<<endl;
+    }
+};
+
+int main(){
+    Queue q;
+    int choice, value;
+    do{
+        cout<<"\n menu"<<endl;
+        cout<<"1. enqueue"<<endl;
+        cout<<"2. dequeue"<<endl;
+        cout<<"3. display"<<endl;
+        cout<<"4. check if empty"<< endl;
+        cout<<"0. exit"<<endl;
+        cout<<"enter choice: ";
+        cin>>choice;
+
+        if(choice==1){
+            cout<<"enter value: ";
+            cin>>value;
+            q.enqueue(value);
+        }else if(choice == 2){
+            q.dequeue();
+        }else if(choice==3){
+            q.display();
+        } else if(choice==4){
+            if(q.isEmpty()){
+                cout<<"queue is empty. "<<endl;
+            }else{
+                cout<<"queue is not empty. "<<endl;}
+        } else if(choice==0){
+            cout<<"program is over"<<endl;
+        }else{
+            cout<<"invalid input"<<endl;
+        }
+
+    }while(choice !=0);
+    return 0;
+}
